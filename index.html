@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bitcoin Heads Up Word Game - Guess Bitcoin and cryptocurrency terms!">
+    <title>Bitcoin Heads Up - Word Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="container">
+            <header>
+                <h1 class="game-title">₿ Bitcoin Heads Up</h1>
+                <p class="game-subtitle">Word Guessing Game</p>
+            </header>
+            
+            <div class="category-selection">
+                <h2>Select Category</h2>
+                <div class="category-grid" id="category-grid">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="difficulty-selection">
+                <h2>Difficulty Level</h2>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-difficulty="all">All Levels</button>
+                    <button class="difficulty-btn" data-difficulty="beginner">Beginner</button>
+                    <button class="difficulty-btn" data-difficulty="intermediate">Intermediate</button>
+                    <button class="difficulty-btn" data-difficulty="advanced">Advanced</button>
+                </div>
+            </div>
+            
+            <div class="start-controls">
+                <button id="start-btn" class="btn btn-primary btn-large">Start Round</button>
+                <button id="instructions-btn" class="btn btn-secondary">How to Play</button>
+            </div>
+        </div>
+        
+        <!-- Instructions Modal -->
+        <div id="instructions-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>How to Play</h2>
+                <div class="instructions-content">
+                    <ol>
+                        <li>Select a category or difficulty level</li>
+                        <li>Click "Start Round" to begin</li>
+                        <li>Hold your device facing away from you so teammates can see the screen</li>
+                        <li>Teammates will try to get you to guess the Bitcoin term</li>
+                        <li>Tap <strong>Correct</strong> (green) when you guess right</li>
+                        <li>Tap <strong>Skip</strong> (red) to move to the next word</li>
+                        <li>Try to guess as many words as possible before time runs out!</li>
+                    </ol>
+                    <p class="tip">💡 Tip: You can also swipe left (skip) or right (correct) on the word!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="timer-container">
+                <div class="timer-display" id="timer-display">60</div>
+                <div class="timer-bar">
+                    <div class="timer-progress" id="timer-progress"></div>
+                </div>
+            </div>
+            <div class="score-display">
+                <span class="score-label">Correct:</span>
+                <span id="correct-count" class="score-value">0</span>
+                <span class="score-separator">|</span>
+                <span class="score-label">Skipped:</span>
+                <span id="skipped-count" class="score-value">0</span>
+            </div>
+        </div>
+        
+        <div class="word-container" id="word-container">
+            <div class="word-display" id="word-display">Tap to start</div>
+        </div>
+        
+        <div class="game-controls">
+            <button id="skip-btn" class="btn btn-skip btn-large">Skip</button>
+            <button id="correct-btn" class="btn btn-correct btn-large">Correct</button>
+        </div>
+        
+        <button id="pause-btn" class="btn btn-pause">Pause</button>
+    </div>
+    
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="container">
+            <header>
+                <h1 class="game-title">Round Complete!</h1>
+            </header>
+            
+            <div class="results-summary">
+                <div class="result-stat">
+                    <div class="stat-label">Correct</div>
+                    <div class="stat-value stat-correct" id="results-correct">0</div>
+                </div>
+                <div class="result-stat">
+                    <div class="stat-label">Skipped</div>
+                    <div class="stat-value stat-skipped" id="results-skipped">0</div>
+                </div>
+                <div class="result-stat">
+                    <div class="stat-label">Accuracy</div>
+                    <div class="stat-value stat-accuracy" id="results-accuracy">0%</div>
+                </div>
+            </div>
+            
+            <div class="results-message" id="results-message">
+                Great job!
+            </div>
+            
+            <div class="results-controls">
+                <button id="play-again-btn" class="btn btn-primary btn-large">Play Again</button>
+                <button id="change-category-btn" class="btn btn-secondary">Change Category</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal">
+        <div class="modal-content">
+            <h2>Game Paused</h2>
+            <div class="pause-controls">
+                <button id="resume-btn" class="btn btn-primary btn-large">Resume</button>
+                <button id="quit-btn" class="btn btn-secondary">Quit Round</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/words.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
